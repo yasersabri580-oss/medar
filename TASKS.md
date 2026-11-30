@@ -1,0 +1,23 @@
+# Medar website — delivery roadmap
+
+Owner-approved scope (2026-11-30): a simple, premium, trilingual corporate landing page for Medar (مِدار), not an application or a product dashboard. Domain medar.it.com is purchased but not connected; local development only. Current products: Transity (freight/business management) and Sarrafia (website builder for exchange businesses, https://sarrafia.com/). Do not invent customers, statistics, prices, awards, contact channels, or product capabilities. Other products are not in scope.
+
+## Working protocol
+- Complete one numbered task per explicit user request. Read AGENTS.md and this file before changes. Review current main HEAD and any open branches/PRs; coordinate with other agents and do not overwrite their work.
+- A task is done only after relevant tests, browser screenshots/visual review where applicable, and an evidence note with exact commands, limitations, and commit. Keep commits narrowly scoped. Never auto-start the next task.
+- Design: official Medar D symbol, graphite navy #17212E; Transity B symbol #00866A. No regenerated brand marks. Use real approved brand files, no fake Sarrafia logo.
+- Static HTML/CSS/JS with independent crawlable / (Dari fa-AF), /ps/ (ps-AF), /en/ (en) routes, no runtime frameworks. RTL for Dari/Pashto, LTR for English; use logical CSS. Local preview via python -m http.server 8000 --directory site.
+- No deployment, DNS, external services, keys, trackers, or paid dependencies. Do not link an unverified Transity domain or a nonfunctional CTA.
+
+## Tasks (ordered)
+- [ ] T01 — Repository foundation and brand source: import approved website SVG assets and colors, create minimal three-language static preview, add shared CSS, README, AGENTS.md, and checks. Acceptance: all three pages load locally, correct lang/dir, language links work, no overflow at 360/768/1440px; source geometry unchanged; screenshots reviewed and documented if runner available. This is explicitly NOT the final landing design.
+- [ ] T02 — Content and information architecture: draft native Dari, Pashto and English copy, heading structure, product cards and contact/CTA rules; review translations and avoid unverified claims. Verify Sarrafia link and Transity link status.
+- [ ] T03 — Visual design system and corporate hero: premium restrained typography, spacing, header/navigation, mobile layout, brand contrast; produce rendered screenshots in all languages and revise.
+- [ ] T04 — Products section: two clearly differentiated products, Transity official green and Sarrafia verified identity; responsive cards, real links only, no invented screenshots or stats.
+- [ ] T05 — About Medar, contact and footer: concise positioning, meaningful navigation, verified contact only, legal language without implying registered company status. No fake forms.
+- [ ] T06 — Localization polish and accessibility: native-language quality, RTL/LTR parity, keyboard navigation, focus, contrast, 200% zoom, screen reader semantics; no clipping or horizontal scrolling.
+- [ ] T07 — SEO and performance: per-language titles/descriptions, canonical/hreflang, social preview, favicon, sitemap and robots strategy; prepare future domain without publishing; optimize assets and validate structured data without fabricated facts.
+- [ ] T08 — Final release review: actual browser visual review at desktop/tablet/mobile in 3 languages, links and accessibility checks, no console errors, local reproducibility, handoff and deployment instructions only. Stop before live deployment.
+
+## Evidence log
+T01 pending. Later tasks must record exact files, checks, screenshots or limitations, and handoff notes. Update this checklist in the same commit that completes a task.
