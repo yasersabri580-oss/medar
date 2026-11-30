@@ -1,0 +1,14 @@
+{
+  "brand": "Medar",
+  "dari": "مِدار",
+  "domain": "medar.it.com",
+  "primary": "#17212E",
+  "black": "#000000",
+  "white": "#FFFFFF",
+  "tagline_fa": "همه‌چیز در مدار نظم",
+  "tagline_en": "Everything in Sync.",
+  "master": "../site/assets/brand/medar.svg",
+  "minimum_test_px": 16,
+  "version": "1.0",
+  "transity_primary": "#00866A"
+}
