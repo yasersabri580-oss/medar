@@ -22,6 +22,7 @@ with TemporaryDirectory() as temp:
             assert text.count('name="robots"') == 1
             assert ('content="index,follow"' if indexable else 'content="noindex,follow"') in text
             assert ('rel="canonical"' in text) == indexable
+            assert ('data-preview-only' in text) == (not indexable)
             if indexable:
                 assert f'rel="canonical" href="{urls[lang]}"' in text
                 assert dict(re.findall(r'rel="alternate" hreflang="([^"]+)" href="([^"]+)"', text)) == {**urls, 'x-default': urls['fa-AF']}
