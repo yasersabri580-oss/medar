@@ -32,8 +32,25 @@ with sync_playwright() as p:
             assert page.locator('.intro').evaluate('(a) => getComputedStyle(a).backgroundColor') == 'rgb(23, 33, 46)'
             assert page.locator('.intro a').get_attribute('href') == '#products'
             assert page.locator('#products').count() == 1
+            transity = page.locator('.product--transity')
+            sarrafia = page.locator('.product--sarrafia')
+            assert transity.count() == sarrafia.count() == 1
+            assert transity.locator('img').count() == 1 and sarrafia.locator('img').count() == 0
+            assert transity.locator('img').get_attribute('src') == 'data:image/svg+xml;base64,' + base64.b64encode((ROOT / 'assets/brand/transity.svg').read_bytes()).decode()
+            assert transity.locator('a').count() == 0 and sarrafia.locator('a').count() == 1
+            assert sarrafia.locator('a').get_attribute('href') == 'https://sarrafia.com/'
+            assert sarrafia.locator('a').evaluate('(a) => a.getBoundingClientRect().height >= 48')
+            assert transity.evaluate('(a) => getComputedStyle(a).borderBlockStartColor') == 'rgb(0, 134, 106)'
+            assert sarrafia.evaluate('(a) => getComputedStyle(a).borderBlockStartColor') == 'rgb(23, 33, 46)'
+            a, b = transity.bounding_box(), sarrafia.bounding_box()
+            if width <= 600:
+                assert b['y'] >= a['y'] + a['height'] and abs(a['width'] - b['width']) < 1
+            else:
+                assert abs(a['y'] - b['y']) < 1 and abs(a['height'] - b['height']) < 1
+                assert (a['x'] > b['x']) == (direction == 'rtl')
+            assert page.locator('.product').evaluate_all('(cards) => cards.every(c => c.scrollWidth <= c.clientWidth)')
             assert not errors, errors
             page.screenshot(path=str(OUT / f'{lang}-{width}.png'), full_page=True)
             page.close()
-            print(f'PASS {lang} {width}px')
+            print(f'PASS {lang} {width}px', flush=True)
     browser.close()
