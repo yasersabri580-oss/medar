@@ -14,10 +14,10 @@ header, main, footer { max-width: 1280px; margin-inline: auto; padding-inline: v
 header { min-height: 88px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-block: 16px; }
 .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 750; font-size: 1.5rem; padding: 5px; }
 .brand img { width: 42px; height: 42px; flex: none; }
-nav { display: flex; gap: 4px; flex-wrap: wrap; padding: 4px; border: 1px solid var(--line); border-radius: 14px; background: var(--white); }
-nav a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding-inline: 14px; border-radius: 10px; text-decoration: none; font-weight: 550; }
-nav a:hover { background: var(--paper); }
-nav a[aria-current] { background: var(--medar); color: var(--white); }
+header nav { display: flex; gap: 4px; flex-wrap: wrap; padding: 4px; border: 1px solid var(--line); border-radius: 14px; background: var(--white); }
+header nav a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding-inline: 14px; border-radius: 10px; text-decoration: none; font-weight: 550; }
+header nav a:hover { background: var(--paper); }
+header nav a[aria-current] { background: var(--medar); color: var(--white); }
 main { padding-block: clamp(24px, 5vw, 64px); }
 .intro { position: relative; display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); column-gap: clamp(24px, 4vw, 60px); align-content: center; min-height: 420px; padding: clamp(28px, 5vw, 72px); border-radius: var(--radius); background: var(--medar); color: var(--white); }
 .intro > * { grid-column: 1; min-width: 0; }
@@ -45,15 +45,29 @@ h2 { font-size: clamp(1.4rem, 2.3vw, 1.8rem); margin-block: 44px 18px; line-heig
 .product-link { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; margin-block-start: auto; min-height: 48px; max-width: 100%; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; font-weight: 650; text-decoration: none; overflow-wrap: anywhere; }
 .product-link:hover { border-color: var(--medar); background: var(--paper); }
 .product-domain { font-size: .8rem; font-weight: 500; color: var(--muted); }
-footer { padding-block: 20px; border-top: 1px solid var(--line); font-size: .9rem; color: var(--muted); }
+.about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(20px, 4vw, 56px); margin-block-start: clamp(40px, 6vw, 80px); padding: clamp(24px, 4vw, 48px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+.about h2 { margin: 0; }
+.about-copy { min-width: 0; max-width: 65ch; }
+.about-copy p { margin-block: 0 12px; }
+.about-copy p:last-child { margin-block-end: 0; }
+.site-footer { padding-block: 32px 16px; border-top: 1px solid var(--line); color: var(--medar); }
+.footer-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 48px); }
+.footer-grid > * { min-width: 0; }
+.footer-brand .brand { padding: 5px 0; }
+.footer-brand p, .footer-contact p { margin-block: 8px 0; font-size: .95rem; }
+.footer-title { margin-block: 0 8px; color: var(--medar); font-weight: 700; font-size: 1rem; line-height: 1.6; }
+.footer-nav { display: flex; flex-direction: column; align-items: flex-start; }
+.footer-nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: .95rem; text-underline-offset: 4px; overflow-wrap: anywhere; }
+.footer-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; margin-block-start: 24px; padding-block-start: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
 @media (max-width: 760px) {
   .intro { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .intro::after { display: none; }
+  .about, .footer-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 600px) {
   header { gap: 12px; }
-  nav { max-width: 100%; }
-  nav a { padding-inline: 12px; }
+  header nav { max-width: 100%; }
+  header nav a { padding-inline: 12px; }
   .intro { border-radius: 20px; }
   .products { grid-template-columns: 1fr; }
 }

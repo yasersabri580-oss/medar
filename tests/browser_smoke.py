@@ -26,8 +26,8 @@ with sync_playwright() as p:
             assert page.locator('.product').count() == 2
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
             assert page.locator('img').evaluate_all('(imgs) => imgs.every(i => i.complete && i.naturalWidth > 0)')
-            assert page.locator('nav a').evaluate_all('(links) => links.map(a => a.getAttribute("href"))') == ['/', '/ps/', '/en/']
-            assert page.locator('nav a[aria-current="page"]').get_attribute('href') == route
+            assert page.locator('header nav a').evaluate_all('(links) => links.map(a => a.getAttribute("href"))') == ['/', '/ps/', '/en/']
+            assert page.locator('header nav a[aria-current="page"]').get_attribute('href') == route
             assert page.locator('.intro a').evaluate('(a) => a.getBoundingClientRect().height >= 48')
             assert page.locator('.intro').evaluate('(a) => getComputedStyle(a).backgroundColor') == 'rgb(23, 33, 46)'
             assert page.locator('.intro a').get_attribute('href') == '#products'
@@ -49,6 +49,18 @@ with sync_playwright() as p:
                 assert abs(a['y'] - b['y']) < 1 and abs(a['height'] - b['height']) < 1
                 assert (a['x'] > b['x']) == (direction == 'rtl')
             assert page.locator('.product').evaluate_all('(cards) => cards.every(c => c.scrollWidth <= c.clientWidth)')
+            assert page.locator('#about h2').count() == 1
+            assert page.locator('#about .about-copy p').count() == 2
+            assert page.locator('.footer-contact h2').count() == 1
+            assert page.locator('.footer-contact p').count() == 1
+            assert page.locator('.footer-contact a, form, input, textarea').count() == 0
+            assert page.locator('.footer-brand a').get_attribute('href') == route
+            assert page.locator('.footer-nav a').evaluate_all('(links) => links.map(a => a.getAttribute("href"))') == ['#home', '#products', '#about']
+            assert page.locator('.footer-nav a').evaluate_all('(links) => links.every(a => document.querySelector(a.getAttribute("href")) && a.getBoundingClientRect().height >= 44)')
+            assert page.locator('a[href^="mailto:"], a[href^="tel:"]').count() == 0
+            assert page.locator('nav').evaluate_all('(navs) => navs.every(n => n.getAttribute("aria-label"))')
+            assert page.locator('.footer-grid').evaluate('(a) => getComputedStyle(a).gridTemplateColumns.split(" ").length') == (1 if width <= 760 else 3)
+            assert page.locator('.footer-grid > *').evaluate_all('(items) => items.every(i => i.scrollWidth <= i.clientWidth)')
             assert not errors, errors
             page.screenshot(path=str(OUT / f'{lang}-{width}.png'), full_page=True)
             page.close()
