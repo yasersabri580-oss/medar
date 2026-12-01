@@ -88,3 +88,14 @@ header nav a[aria-current] { text-decoration: underline; text-underline-offset: 
   a:focus-visible, main:focus-visible { outline-color: Highlight; }
   header nav a[aria-current], .intro a, .product-link { border: 1px solid ButtonText; }
 }
+
+/* Corporate narrative: informative sections without a wall of text. */
+.approach, .vision { margin-block-start: clamp(40px, 6vw, 80px); }
+.principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 24px); }
+.principle { min-width: 0; border-block-start: 2px solid var(--medar); padding: 20px; background: var(--white); border-radius: 12px; overflow-wrap: anywhere; }
+.principle h3 { margin: 0; font-size: 1.15rem; line-height: 1.5; }
+.principle p { margin-block-end: 0; }
+.vision { padding: clamp(24px, 4vw, 48px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+.vision h2 { margin-block-start: 0; }
+.vision p { max-width: 75ch; margin-block-end: 0; }
+@media (max-width: 760px) { .principles { grid-template-columns: minmax(0, 1fr); } }

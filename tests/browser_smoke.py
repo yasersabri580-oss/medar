@@ -61,6 +61,10 @@ with sync_playwright() as p:
             assert page.locator('nav').evaluate_all('(navs) => navs.every(n => n.getAttribute("aria-label"))')
             assert page.locator('.footer-grid').evaluate('(a) => getComputedStyle(a).gridTemplateColumns.split(" ").length') == (1 if width <= 760 else 3)
             assert page.locator('.footer-grid > *').evaluate_all('(items) => items.every(i => i.scrollWidth <= i.clientWidth)')
+            assert page.locator('#about').evaluate('(e) => Boolean(e.compareDocumentPosition(document.querySelector("#products")) & Node.DOCUMENT_POSITION_FOLLOWING)')
+            assert page.locator('#approach .principle').count() == 3
+            assert page.locator('#vision p').count() == 1
+            assert page.locator('.principle').evaluate_all('(cards) => cards.every(c => c.scrollWidth <= c.clientWidth)')
             assert not errors, errors
             page.screenshot(path=str(OUT / f'{lang}-{width}.png'), full_page=True)
             page.close()
