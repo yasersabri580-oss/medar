@@ -16,7 +16,7 @@ Owner-approved scope (2026-11-30): a simple, premium, trilingual corporate landi
 - [ ] T04 (IMPLEMENTED; REVIEW PENDING) — Products section: two clearly differentiated products, Transity official green and Sarrafia verified identity; responsive cards, real links only, no invented screenshots or stats.
 - [ ] T05 (IMPLEMENTED; REVIEW PENDING) — About Medar, contact and footer: concise positioning, meaningful navigation, verified contact only, legal language without implying registered company status. No fake forms.
 - [ ] T06 (IMPLEMENTED; REVIEW PENDING) — Localization polish and accessibility: native-language quality, RTL/LTR parity, keyboard navigation, focus, contrast, 200% zoom, screen reader semantics; no clipping or horizontal scrolling.
-- [ ] T07 — SEO and performance: per-language titles/descriptions, canonical/hreflang, social preview, favicon, sitemap and robots strategy; prepare future domain without publishing; optimize assets and validate structured data without fabricated facts.
+- [ ] T07 (IMPLEMENTED; REVIEW PENDING) — SEO and performance: per-language titles/descriptions, canonical/hreflang, social preview, favicon, sitemap and robots strategy; prepare future domain without publishing; optimize assets and validate structured data without fabricated facts.
 - [ ] T08 — Final release review: actual browser visual review at desktop/tablet/mobile in 3 languages, links and accessibility checks, no console errors, local reproducibility, handoff and deployment instructions only. Stop before live deployment.
 
 ## Evidence log
@@ -29,3 +29,5 @@ T04 implementation on `agent/medar-t04-products` stacks on T03 at `e86c40c`. Off
 T05 implementation on `agent/medar-t05-about-footer` stacks on T04 at `bdc5685`. Offline Chromium 9/9 and visual review; local HTTP route/asset checks 8/8. Direct browser HTTP navigation still blocked. No verified Medar contact channel supplied, so no contact CTA or form. See docs/T05.md.
 
 T06 implementation on `agent/medar-t06-accessibility` stacks on T05 at `15e88cc`. Standard offline Chromium 9/9; accessibility regression 12/12 (320px and 200% root text sizing, keyboard focus, semantic roles and sampled text contrast). Actual browser zoom, screen reader, independent native Pashto review and HTTP click checks remain pending. See docs/T06.md.
+
+T02–T06 were fast-forward integrated into main at owner request; review gates remain open. T07 implementation branches from main `b4e2787`. Local SEO builds 3 modes × 3 locales plus rejection of preview indexing; offline source render 9/9 and screenshot review. Future production indexing requires configured domain and explicit MEDAR_INDEXABLE=true. No deployment or DNS changes in T07. See docs/T07.md.
