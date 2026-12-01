@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - 'site/**'
+      - 'scripts/build_pages.py'
+      - 'tests/seo_smoke.py'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -25,35 +27,20 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - name: Configure Pages
+        id: pages
         uses: actions/configure-pages@v5
+      - name: Validate SEO build modes
+        run: python3 tests/seo_smoke.py
       - name: Prepare static website
+        env:
+          PAGES_BASE: ${{ steps.pages.outputs.base_url }}
+          MEDAR_INDEXABLE: ${{ vars.MEDAR_INDEXABLE }}
         run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          import shutil
-          import re
-          root = Path('site')
-          out = Path('_pages')
-          shutil.copytree(root, out)
-          for page in out.rglob('*.html'):
-              prefix = '../' * len(page.parent.relative_to(out).parts) or './'
-              text = page.read_text(encoding='utf-8')
-              text = re.sub(r'((?:href|src)=")/(?!/)', lambda m: m.group(1) + prefix, text)
-              page.write_text(text, encoding='utf-8')
-          css = out / 'assets/site.css'
-          css.write_text(css.read_text(encoding='utf-8').replace('url("/assets/', 'url("./'), encoding='utf-8')
-          for route in ('index.html', 'ps/index.html', 'en/index.html', 'assets/site.css'):
-              assert (out / route).is_file(), route
-          for page in out.rglob('*.html'):
-              text = page.read_text(encoding='utf-8')
-              for link in re.findall(r'(?:href|src)="([^"]+)"', text):
-                  if link.startswith(('https://', 'http://', '#')):
-                      continue
-                  target = page.parent / link
-                  if target.is_dir():
-                      target = target / 'index.html'
-                  assert target.is_file(), (page, link)
-          PY
+          if [ "$MEDAR_INDEXABLE" = "true" ]; then
+            python3 scripts/build_pages.py --base-url "$PAGES_BASE" --indexable
+          else
+            python3 scripts/build_pages.py --base-url "$PAGES_BASE"
+          fi
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _pages
