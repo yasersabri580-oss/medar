@@ -71,3 +71,20 @@ h2 { font-size: clamp(1.4rem, 2.3vw, 1.8rem); margin-block: 44px 18px; line-heig
   .intro { border-radius: 20px; }
   .products { grid-template-columns: 1fr; }
 }
+
+/* T06: keyboard, readable wrapping, and high-contrast controls. */
+.skip-link { position: absolute; z-index: 10; inset-block-start: 8px; inset-inline-start: 8px; max-width: calc(100% - 16px); padding: 10px 16px; background: var(--white); color: var(--medar); border: 2px solid var(--medar); border-radius: 8px; transform: translateY(calc(-100% - 16px)); }
+.skip-link:focus { transform: none; }
+main:focus-visible { outline: 3px solid var(--medar); outline-offset: -3px; }
+header nav { min-width: 0; max-width: 100%; }
+header nav a { max-width: 100%; overflow-wrap: anywhere; text-align: center; }
+header nav a[aria-current] { text-decoration: underline; text-underline-offset: .2em; }
+.brand { max-width: 100%; flex-wrap: wrap; overflow-wrap: anywhere; }
+.intro a, .product-link { max-width: 100%; overflow-wrap: anywhere; }
+.product-domain { min-width: 0; overflow-wrap: anywhere; }
+.product-link { border-color: var(--muted); }
+.footer-grid > *, .about-copy, .product, h2, p { overflow-wrap: anywhere; }
+@media (forced-colors: active) {
+  a:focus-visible, main:focus-visible { outline-color: Highlight; }
+  header nav a[aria-current], .intro a, .product-link { border: 1px solid ButtonText; }
+}
