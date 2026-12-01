@@ -14,7 +14,7 @@ Owner-approved scope (2026-11-30): a simple, premium, trilingual corporate landi
 - [ ] T02 (IN PROGRESS) — Content and information architecture: draft native Dari, Pashto and English copy, heading structure, product cards and contact/CTA rules; review translations and avoid unverified claims. Verify Sarrafia link and Transity link status.
 - [ ] T03 (IMPLEMENTED; REVIEW PENDING) — Visual design system and corporate hero: premium restrained typography, spacing, header/navigation, mobile layout, brand contrast; produce rendered screenshots in all languages and revise.
 - [ ] T04 (IMPLEMENTED; REVIEW PENDING) — Products section: two clearly differentiated products, Transity official green and Sarrafia verified identity; responsive cards, real links only, no invented screenshots or stats.
-- [ ] T05 — About Medar, contact and footer: concise positioning, meaningful navigation, verified contact only, legal language without implying registered company status. No fake forms.
+- [ ] T05 (IMPLEMENTED; REVIEW PENDING) — About Medar, contact and footer: concise positioning, meaningful navigation, verified contact only, legal language without implying registered company status. No fake forms.
 - [ ] T06 — Localization polish and accessibility: native-language quality, RTL/LTR parity, keyboard navigation, focus, contrast, 200% zoom, screen reader semantics; no clipping or horizontal scrolling.
 - [ ] T07 — SEO and performance: per-language titles/descriptions, canonical/hreflang, social preview, favicon, sitemap and robots strategy; prepare future domain without publishing; optimize assets and validate structured data without fabricated facts.
 - [ ] T08 — Final release review: actual browser visual review at desktop/tablet/mobile in 3 languages, links and accessibility checks, no console errors, local reproducibility, handoff and deployment instructions only. Stop before live deployment.
@@ -25,3 +25,5 @@ T01 foundation implemented. Offline Chromium renders: 9/9; local HTTP route/asse
 T03 implementation on `agent/medar-t03-hero` stacks on T02 draft at `5db80fa`. Offline Chromium renders and visual inspection 9/9; direct browser HTTP navigation blocked by environment. T02 acceptance still outstanding; T03 remains unchecked pending integration/review. See docs/T03.md.
 
 T04 implementation on `agent/medar-t04-products` stacks on T03 at `e86c40c`. Offline Chromium 9/9 with product-specific assertions and screenshot review. Sarrafia external URL availability and independent native review remain pending; no Transity link or unapproved Sarrafia logo. See docs/T04.md.
+
+T05 implementation on `agent/medar-t05-about-footer` stacks on T04 at `bdc5685`. Offline Chromium 9/9 and visual review; local HTTP route/asset checks 8/8. Direct browser HTTP navigation still blocked. No verified Medar contact channel supplied, so no contact CTA or form. See docs/T05.md.
