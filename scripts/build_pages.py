@@ -37,6 +37,7 @@ def build(base, indexable, out):
             tags.append('<meta ' + ('property' if prop else 'name') + '="' + key + '" content="' + html.escape(value, quote=True) + '">')
         meta('robots', 'index,follow' if indexable else 'noindex,follow')
         if indexable:
+            text = re.sub(r'<span data-preview-only>[^<]*</span>', '', text)
             tags.append(f'<link rel="canonical" href="{urls[lang]}">')
             for code, url in {**urls, 'x-default': urls['fa-AF']}.items():
                 tags.append(f'<link rel="alternate" hreflang="{code}" href="{url}">')
