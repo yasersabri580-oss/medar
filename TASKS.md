@@ -12,7 +12,7 @@ Owner-approved scope (2026-11-30): a simple, premium, trilingual corporate landi
 ## Tasks (ordered)
 - [x] T01 — Repository foundation and brand source: import approved website SVG assets and colors, create minimal three-language static preview, add shared CSS, README, AGENTS.md, and checks. Acceptance: all three pages load locally, correct lang/dir, language links work, no overflow at 360/768/1440px; source geometry unchanged; screenshots reviewed and documented if runner available. This is explicitly NOT the final landing design.
 - [ ] T02 (IN PROGRESS) — Content and information architecture: draft native Dari, Pashto and English copy, heading structure, product cards and contact/CTA rules; review translations and avoid unverified claims. Verify Sarrafia link and Transity link status.
-- [ ] T03 — Visual design system and corporate hero: premium restrained typography, spacing, header/navigation, mobile layout, brand contrast; produce rendered screenshots in all languages and revise.
+- [ ] T03 (IMPLEMENTED; REVIEW PENDING) — Visual design system and corporate hero: premium restrained typography, spacing, header/navigation, mobile layout, brand contrast; produce rendered screenshots in all languages and revise.
 - [ ] T04 — Products section: two clearly differentiated products, Transity official green and Sarrafia verified identity; responsive cards, real links only, no invented screenshots or stats.
 - [ ] T05 — About Medar, contact and footer: concise positioning, meaningful navigation, verified contact only, legal language without implying registered company status. No fake forms.
 - [ ] T06 — Localization polish and accessibility: native-language quality, RTL/LTR parity, keyboard navigation, focus, contrast, 200% zoom, screen reader semantics; no clipping or horizontal scrolling.
@@ -21,3 +21,5 @@ Owner-approved scope (2026-11-30): a simple, premium, trilingual corporate landi
 
 ## Evidence log
 T01 foundation implemented. Offline Chromium renders: 9/9; local HTTP route/asset checks: 7/7; source symbols preserved. Browser navigation over HTTP was blocked by the execution environment, so actual click navigation remains an explicit follow-up validation gate. See docs/T01.md. T02 in progress on `agent/medar-t02-content`: trilingual copy and information architecture implemented; native review, live Sarrafia verification and browser evidence pending. See docs/T02.md. Later tasks must record exact files, checks, screenshots or limitations, and handoff notes. Update this checklist in the same commit that completes a task.
+
+T03 implementation on `agent/medar-t03-hero` stacks on T02 draft at `5db80fa`. Offline Chromium renders and visual inspection 9/9; direct browser HTTP navigation blocked by environment. T02 acceptance still outstanding; T03 remains unchecked pending integration/review. See docs/T03.md.
