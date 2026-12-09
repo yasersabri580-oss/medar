@@ -22,10 +22,11 @@ with sync_playwright() as p:
     browser = p.chromium.launch(executable_path='/usr/bin/chromium', args=['--no-sandbox']) if Path('/usr/bin/chromium').exists() else p.chromium.launch()
     for route, lang in [('/', 'fa-AF'), ('/ps/', 'ps-AF'), ('/en/', 'en')]:
         html = (ROOT / route.strip('/') / 'index.html').read_text(encoding='utf-8').replace('<link rel="stylesheet" href="/assets/site.css">', '<style>' + css + '</style>')
+        html = html.replace('<script src="/assets/theme.js"></script>', '<script>' + (ROOT / 'assets/theme.js').read_text(encoding='utf-8') + '</script>')
         for src, uri in assets.items():
             html = html.replace(src, uri)
         for width, scale in [(320, 1), (360, 2), (768, 2), (1440, 2)]:
-            page = browser.new_page(viewport={'width': width, 'height': 900})
+            page = browser.new_page(viewport={'width': width, 'height': 900}, color_scheme='light')
             page.set_content(html, wait_until='load')
             if scale == 2:
                 page.evaluate('document.documentElement.style.fontSize = "200%"')
@@ -41,10 +42,10 @@ with sync_playwright() as p:
                 colors = page.locator(sel).first.evaluate('''e => { let n=e; while(n && getComputedStyle(n).backgroundColor === 'rgba(0, 0, 0, 0)') n=n.parentElement; return [getComputedStyle(e).color, getComputedStyle(n).backgroundColor]; }''')
                 assert contrast(*colors) >= 4.5, (sel, colors)
             # Sequential keyboard focus, not programmatic focus; no external navigation.
-            count = page.locator('a[href]').count()
+            count = page.locator('a[href], button:not([hidden])').count()
             for i in range(count):
                 page.keyboard.press('Tab')
-                assert page.evaluate('document.activeElement.matches("a[href]")')
+                assert page.evaluate('document.activeElement.matches("a[href], button")')
                 assert page.evaluate('getComputedStyle(document.activeElement).outlineStyle !== "none"')
                 if i == 0:
                     assert page.evaluate('document.activeElement.classList.contains("skip-link")')
