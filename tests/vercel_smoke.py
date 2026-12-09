@@ -32,6 +32,8 @@ with TemporaryDirectory() as tmp:
             assert content.count('name="robots"') == 1
             assert 'content="noindex,follow"' in content
             assert 'data-preview-only' not in content
+            assert 'assets/theme.js' in content and 'class="theme-toggle"' in content
+            assert (out / 'assets/theme.js').is_file()
             assert 'rel="canonical"' not in content and 'rel="alternate"' not in content
             assert ('property="og:url"' in content) == bool(expected)
             assert ('property="og:image"' in content) == bool(expected)
