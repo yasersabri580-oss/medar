@@ -34,12 +34,12 @@ def offline_html(root, page, text):
     def inline_asset(match):
         path = (page.parent / match.group(1)).resolve()
         assert path.is_relative_to(root.resolve()) and path.is_file(), path
-        return 'src="data:image/svg+xml;base64,' + base64.b64encode(path.read_bytes()).decode() + '"'
+        return 'src="data:image/' + ('png' if path.suffix == '.png' else 'svg+xml') + ';base64,' + base64.b64encode(path.read_bytes()).decode() + '"'
     css = (root / 'assets/site.css').read_text(encoding='utf-8')
     for svg in (root / 'assets/brand').glob('*.svg'):
         css = css.replace('./brand/' + svg.name, 'data:image/svg+xml;base64,' + base64.b64encode(svg.read_bytes()).decode())
     text = re.sub(r'<link rel="stylesheet" href="[^"]+">', lambda _: '<style>' + css + '</style>', text)
-    return re.sub(r'src="([^"#]+\.svg)"', inline_asset, text)
+    return re.sub(r'src="([^"#]+\.(?:svg|png))"', inline_asset, text)
 
 
 with TemporaryDirectory() as temp, sync_playwright() as p:
@@ -79,7 +79,7 @@ with TemporaryDirectory() as temp, sync_playwright() as p:
                     page.set_content(rendered, wait_until='load')
                     assert page.locator('html').get_attribute('lang') == lang
                     assert page.locator('html').get_attribute('dir') == ('ltr' if lang == 'en' else 'rtl')
-                    assert page.locator('h1').count() == 1 and page.locator('.product').count() == 2
+                    assert page.locator('h1').count() == 1 and page.locator('.product').count() == 4
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                     assert page.locator('img').evaluate_all('(imgs) => imgs.every(i => i.complete && i.naturalWidth > 0)')
                     assert page.locator('a[href^="#"]').evaluate_all('(els) => els.every(e => document.querySelector(e.getAttribute("href")))')

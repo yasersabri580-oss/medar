@@ -6,15 +6,15 @@ from playwright.sync_api import sync_playwright
 ROOT = Path('site')
 OUT = Path('screenshots'); OUT.mkdir(exist_ok=True)
 css = (ROOT / 'assets/site.css').read_text()
-for asset in (ROOT / 'assets/brand').glob('*.svg'):
-    css = css.replace('/assets/brand/' + asset.name, 'data:image/svg+xml;base64,' + base64.b64encode(asset.read_bytes()).decode())
+for asset in (p for p in (ROOT / 'assets/brand').iterdir() if p.suffix in ('.svg', '.png')):
+    css = css.replace('/assets/brand/' + asset.name, ('data:image/png;base64,' if asset.suffix == '.png' else 'data:image/svg+xml;base64,') + base64.b64encode(asset.read_bytes()).decode())
 with sync_playwright() as p:
     browser = p.chromium.launch(executable_path='/usr/bin/chromium', args=['--no-sandbox']) if Path('/usr/bin/chromium').exists() else p.chromium.launch()
     for route, lang, direction in [('/', 'fa-AF', 'rtl'), ('/ps/', 'ps-AF', 'rtl'), ('/en/', 'en', 'ltr')]:
         html = (ROOT / route.strip('/') / 'index.html').read_text()
         html = html.replace('<link rel="stylesheet" href="/assets/site.css">', '<style>' + css + '</style>')
-        for asset in (ROOT / 'assets/brand').glob('*.svg'):
-            html = html.replace('/assets/brand/' + asset.name, 'data:image/svg+xml;base64,' + base64.b64encode(asset.read_bytes()).decode())
+        for asset in (p for p in (ROOT / 'assets/brand').iterdir() if p.suffix in ('.svg', '.png')):
+            html = html.replace('/assets/brand/' + asset.name, ('data:image/png;base64,' if asset.suffix == '.png' else 'data:image/svg+xml;base64,') + base64.b64encode(asset.read_bytes()).decode())
         for width in [360, 768, 1440]:
             page = browser.new_page(viewport={'width': width, 'height': 900})
             errors = []
@@ -23,7 +23,7 @@ with sync_playwright() as p:
             assert page.locator('html').get_attribute('lang') == lang
             assert page.locator('html').get_attribute('dir') == direction
             assert page.locator('h1').count() == 1
-            assert page.locator('.product').count() == 2
+            assert page.locator('.product').count() == 4
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
             assert page.locator('img').evaluate_all('(imgs) => imgs.every(i => i.complete && i.naturalWidth > 0)')
             assert page.locator('header .language-nav a').evaluate_all('(links) => links.map(a => a.getAttribute("href"))') == ['/', '/ps/', '/en/']
@@ -63,8 +63,13 @@ with sync_playwright() as p:
             assert page.locator('.footer-grid > *').evaluate_all('(items) => items.every(i => i.scrollWidth <= i.clientWidth)')
             assert page.locator('#products').evaluate('(e) => Boolean(e.compareDocumentPosition(document.querySelector("#about")) & Node.DOCUMENT_POSITION_FOLLOWING)')
             assert page.locator('.hero-art').count() == 1
-            assert page.locator('.feature-list li').count() == 6
-            assert page.locator('.product-visual').count() == 2
+            assert page.locator('.feature-list li').count() == 12
+            assert page.locator('.product-visual').count() == 4
+            assert page.locator('.orbit-node').count() == 4
+            for key in ('helal', 'tracklink'):
+                logo = page.locator(f'.product--{key} img')
+                assert logo.count() == 1
+                assert logo.get_attribute('src') == 'data:image/png;base64,' + base64.b64encode((ROOT / 'assets/brand' / f'{key}.png').read_bytes()).decode()
             assert page.locator('header .main-nav a').count() == 3
             assert page.locator('#approach .principle').count() == 3
             assert page.locator('#vision p').count() == 1

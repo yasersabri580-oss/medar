@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path('site')
 css = (ROOT / 'assets/site.css').read_text(encoding='utf-8')
-assets = { '/assets/brand/' + p.name: 'data:image/svg+xml;base64,' + base64.b64encode(p.read_bytes()).decode() for p in (ROOT / 'assets/brand').glob('*.svg') }
+assets = { '/assets/brand/' + p.name: ('data:image/png;base64,' if p.suffix == '.png' else 'data:image/svg+xml;base64,') + base64.b64encode(p.read_bytes()).decode() for p in (p for p in (ROOT / 'assets/brand').iterdir() if p.suffix in ('.svg', '.png')) }
 for src, uri in assets.items():
     css = css.replace(src, uri)
 
@@ -33,7 +33,7 @@ with sync_playwright() as p:
             assert page.locator('main').count() == 1
             assert page.get_by_role('navigation').count() == 3
             assert page.get_by_role('heading', level=1).count() == 1
-            assert page.get_by_role('article').count() == 2
+            assert page.get_by_role('article').count() == 4
             assert page.locator('[id]').evaluate_all('(els) => new Set(els.map(e => e.id)).size === els.length')
             assert page.locator('header .language-nav a').evaluate_all('(els) => els.every(e => e.lang && e.dir && e.hreflang)')
             assert page.locator('a[href^="#"]').evaluate_all('(els) => els.every(e => document.querySelector(e.getAttribute("href")))')

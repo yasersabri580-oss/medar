@@ -189,3 +189,24 @@ html[dir="rtl"] .intro h1 { letter-spacing:normal; line-height:1.42; max-width:1
 @media(max-width:360px) { .orbit-node { padding:8px; gap:4px; } .orbit-node img,.orbit-node svg { width:20px;height:20px; } .visual-flow { gap:4px; } .visual-tile { padding-inline:3px; } }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
 @media(forced-colors:active) { .orbit-node,.orbit-core,.visual-tile,.end-note a { border:1px solid ButtonText; } }
+
+/* MD-02: four-product portfolio, existing design language and official image assets. */
+.product--helal { --product-accent:#156548; }
+.product--tracklink { --product-accent:#2453a6; }
+.product-identity .portfolio-logo { width:52px; height:52px; object-fit:contain; }
+.orbit-node img { object-fit:contain; }
+.product-visual--helal { background:#f5f2e7; border-color:#e6deca; }
+.product-visual--tracklink { background:#eaf1fb; border-color:#d6e2f3; }
+.product-status { color:#475569; margin:4px 0 0; font-size:.83rem; font-weight:650; }
+.orbit-node { padding:9px 12px; max-width:47%; }
+.orbit-node--one { inset-block-start:14%; inset-inline-start:4%; }
+.orbit-node--two { inset-block-start:14%; inset-block-end:auto; inset-inline-end:4%; }
+.orbit-node--three { inset-block-end:15%; inset-inline-start:4%; }
+.orbit-node--four { inset-block-end:15%; inset-inline-end:4%; }
+.orbit-dot { inset-block-start:47%; inset-inline-end:13%; }
+.orbit-dot--two { inset-block-start:47%; inset-block-end:auto; inset-inline-start:13%; inset-inline-end:auto; }
+.hero-art-caption { inset-block-end:2%; }
+@media(max-width:760px) { .hero-art { aspect-ratio:1.12; } }
+@media(max-width:440px) { .orbit-node { font-size:.68rem; padding:6px 7px; gap:4px; } .orbit-node img,.orbit-node svg { width:20px;height:20px; } .orbit-core { width:23%; } .hero-art-caption { font-size:.65rem; } }
+@media(max-width:760px) { .products { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:600px) { .products { grid-template-columns:minmax(0,1fr); } }

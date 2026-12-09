@@ -42,3 +42,7 @@ Vercel integration (2026-12-09): owner requested direct automatic deploy on push
 ## MD-01 — Owner-directed product-led redesign (2026-12-09)
 - [ ] Implemented; deployment/visual acceptance pending. One consolidated task: wider responsive layout, real section navigation, product-first hero and product cards with conceptual feature diagrams, three-language parity, refreshed about/approach/vision/footer. Official marks, two-product scope, static build and noindex review preserved. No fictional screenshots, contact or domain.
 - Updated existing browser regression assertions for the intentional navigation and section-order changes; added product illustration checks. See docs/MD-01.md for verification limits.
+
+
+## MD-02 — Owner-authorized portfolio expansion (2026-12-09)
+- [ ] Implemented; browser and deployment acceptance pending. Add Helal (event kitchen accounting) and TrackLink (order tracking) to existing Transity/Sarrafia catalog in all locales, hero, metadata and About. Scope supersedes earlier two-product restrictions. Import exact project-owned PNGs; no private repository links or unverified public launch claims. Source evidence and test limitations: docs/MD-02.md.

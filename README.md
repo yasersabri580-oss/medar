@@ -1,6 +1,6 @@
 # Medar | مِدار
 
-Corporate landing page for Medar. Products: Transity and [Sarrafia](https://sarrafia.com/). Trilingual static release candidate; see docs/T08.md for outstanding release gates.
+Corporate landing page for Medar. Products: Transity, [Sarrafia](https://sarrafia.com/), Helal and TrackLink. Helal online functionality remains in development; TrackLink public deployment has not been independently verified. Trilingual static release candidate; see docs/T08.md for outstanding release gates.
 
 ## Local development
 No runtime dependencies or build step. From the repository root:
