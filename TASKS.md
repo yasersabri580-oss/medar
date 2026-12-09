@@ -50,3 +50,7 @@ Vercel integration (2026-12-09): owner requested direct automatic deploy on push
 
 ## MD-03 — Owner-provided contact channels (2026-12-09)
 - [ ] Implemented; browser and deployment verification pending. Replace the contact placeholder with owner-provided Facebook and WhatsApp links in all three locales; use international WhatsApp format and show the telephone number in LTR. Update the footer regression test. Preserve noindex and existing product/brand assets. Source assertions checked against all three edited pages. Local Git clone is blocked by DNS/network restrictions in this environment, so fresh browser screenshots and test execution are not claimed. External destination/account availability and Vercel deployment must be checked separately. See docs/MD-03.md.
+
+
+## MD-04 — Complete light/dark appearance (2026-12-09)
+- [ ] Implemented; full visual acceptance pending. Semantic palettes for every surface, hero, cards, diagrams, navigation and footer, shared theme controller, system preference by default, persistent user override, localized keyboard-accessible header toggle. Preserve official logo assets and contact/product content. Updated smoke tests and added focused theme coverage; see docs/MD-04.md for evidence and limitations.
