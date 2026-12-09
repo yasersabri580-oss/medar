@@ -39,6 +39,7 @@ def offline_html(root, page, text):
     for svg in (root / 'assets/brand').glob('*.svg'):
         css = css.replace('./brand/' + svg.name, 'data:image/svg+xml;base64,' + base64.b64encode(svg.read_bytes()).decode())
     text = re.sub(r'<link rel="stylesheet" href="[^"]+">', lambda _: '<style>' + css + '</style>', text)
+    text = re.sub(r'<script src="[^"]*theme\.js"></script>', lambda _: '<script>' + (root / 'assets/theme.js').read_text(encoding='utf-8') + '</script>', text)
     return re.sub(r'src="([^"#]+\.(?:svg|png))"', inline_asset, text)
 
 
@@ -72,7 +73,7 @@ with TemporaryDirectory() as temp, sync_playwright() as p:
                 # some execution environments block browser HTTP navigation.
                 rendered = offline_html(root, file, text)
                 for width in (360, 768, 1440):
-                    page = browser.new_page(viewport={'width': width, 'height': 900})
+                    page = browser.new_page(viewport={'width': width, 'height': 900}, color_scheme='light')
                     errors = []
                     page.on('pageerror', lambda e: errors.append(str(e)))
                     page.on('console', lambda m: errors.append(m.text) if m.type == 'error' else None)
