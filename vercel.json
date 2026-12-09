@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "python3 tests/seo_smoke.py && python3 tests/vercel_smoke.py && python3 scripts/build_pages.py --vercel --out _vercel",
+  "outputDirectory": "_vercel",
+  "trailingSlash": true
+}

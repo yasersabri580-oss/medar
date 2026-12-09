@@ -4,3 +4,7 @@ __pycache__/
 .env
 .env.*
 .DS_Store
+
+_vercel/
+_pages/
+.vercel/
