@@ -26,8 +26,8 @@ with sync_playwright() as p:
             assert page.locator('.product').count() == 2
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
             assert page.locator('img').evaluate_all('(imgs) => imgs.every(i => i.complete && i.naturalWidth > 0)')
-            assert page.locator('header nav a').evaluate_all('(links) => links.map(a => a.getAttribute("href"))') == ['/', '/ps/', '/en/']
-            assert page.locator('header nav a[aria-current="page"]').get_attribute('href') == route
+            assert page.locator('header .language-nav a').evaluate_all('(links) => links.map(a => a.getAttribute("href"))') == ['/', '/ps/', '/en/']
+            assert page.locator('header .language-nav a[aria-current="page"]').get_attribute('href') == route
             assert page.locator('.intro a').evaluate('(a) => a.getBoundingClientRect().height >= 48')
             assert page.locator('.intro').evaluate('(a) => getComputedStyle(a).backgroundColor') == 'rgb(23, 33, 46)'
             assert page.locator('.intro a').get_attribute('href') == '#products'
@@ -61,7 +61,11 @@ with sync_playwright() as p:
             assert page.locator('nav').evaluate_all('(navs) => navs.every(n => n.getAttribute("aria-label"))')
             assert page.locator('.footer-grid').evaluate('(a) => getComputedStyle(a).gridTemplateColumns.split(" ").length') == (1 if width <= 760 else 3)
             assert page.locator('.footer-grid > *').evaluate_all('(items) => items.every(i => i.scrollWidth <= i.clientWidth)')
-            assert page.locator('#about').evaluate('(e) => Boolean(e.compareDocumentPosition(document.querySelector("#products")) & Node.DOCUMENT_POSITION_FOLLOWING)')
+            assert page.locator('#products').evaluate('(e) => Boolean(e.compareDocumentPosition(document.querySelector("#about")) & Node.DOCUMENT_POSITION_FOLLOWING)')
+            assert page.locator('.hero-art').count() == 1
+            assert page.locator('.feature-list li').count() == 6
+            assert page.locator('.product-visual').count() == 2
+            assert page.locator('header .main-nav a').count() == 3
             assert page.locator('#approach .principle').count() == 3
             assert page.locator('#vision p').count() == 1
             assert page.locator('.principle').evaluate_all('(cards) => cards.every(c => c.scrollWidth <= c.clientWidth)')

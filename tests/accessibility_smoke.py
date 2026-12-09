@@ -31,13 +31,13 @@ with sync_playwright() as p:
                 page.evaluate('document.documentElement.style.fontSize = "200%"')
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (lang, width, scale, 'overflow')
             assert page.locator('main').count() == 1
-            assert page.get_by_role('navigation').count() == 2
+            assert page.get_by_role('navigation').count() == 3
             assert page.get_by_role('heading', level=1).count() == 1
             assert page.get_by_role('article').count() == 2
             assert page.locator('[id]').evaluate_all('(els) => new Set(els.map(e => e.id)).size === els.length')
-            assert page.locator('header nav a').evaluate_all('(els) => els.every(e => e.lang && e.dir && e.hreflang)')
+            assert page.locator('header .language-nav a').evaluate_all('(els) => els.every(e => e.lang && e.dir && e.hreflang)')
             assert page.locator('a[href^="#"]').evaluate_all('(els) => els.every(e => document.querySelector(e.getAttribute("href")))')
-            for sel in ['.eyebrow', '.intro h1', '.intro h1 + p', '.intro a', 'header nav a[aria-current]', '.product-category', '.product-description', '.product-domain', '.about-copy p', '.footer-nav a', '.footer-contact p']:
+            for sel in ['.eyebrow', '.intro h1', '.intro h1 + p', '.intro a', 'header .language-nav a[aria-current]', '.product-category', '.product-description', '.product-domain', '.about-copy p', '.footer-nav a', '.footer-contact p']:
                 colors = page.locator(sel).first.evaluate('''e => { let n=e; while(n && getComputedStyle(n).backgroundColor === 'rgba(0, 0, 0, 0)') n=n.parentElement; return [getComputedStyle(e).color, getComputedStyle(n).backgroundColor]; }''')
                 assert contrast(*colors) >= 4.5, (sel, colors)
             # Sequential keyboard focus, not programmatic focus; no external navigation.

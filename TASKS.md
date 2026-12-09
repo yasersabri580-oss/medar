@@ -37,3 +37,8 @@ Owner feedback: corporate narrative was too sparse. T02/T05 content revision exp
 T08 local final review on `agent/medar-t08-release-review` at company-content base `6ae4d01`. Fixed preview-only footer marker leaking into indexable output. Re-ran source renders 9/9, accessibility 12/12, SEO three modes plus rejection, generated artifact renders/fragment activation 18/18 and local HTTP file checks 25/25 (12 preview + 13 production). All earlier acceptance gates remain documented; actual browser HTTP navigation, external link verification, live workflow and human review remain pending. No new deployment or DNS changes. See docs/T08.md.
 
 Vercel integration (2026-12-09): owner requested direct automatic deploy on push. Preserve T07, company narrative, and T08 by integrating their existing commit chain; add repository-root Vercel configuration, shared preview builder mode and Vercel-specific smoke checks. Indexing remains off and unverified review gates remain open. See docs/VERCEL.md.
+
+
+## MD-01 — Owner-directed product-led redesign (2026-12-09)
+- [ ] Implemented; deployment/visual acceptance pending. One consolidated task: wider responsive layout, real section navigation, product-first hero and product cards with conceptual feature diagrams, three-language parity, refreshed about/approach/vision/footer. Official marks, two-product scope, static build and noindex review preserved. No fictional screenshots, contact or domain.
+- Updated existing browser regression assertions for the intentional navigation and section-order changes; added product illustration checks. See docs/MD-01.md for verification limits.
