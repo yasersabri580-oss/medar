@@ -46,3 +46,7 @@ Vercel integration (2026-12-09): owner requested direct automatic deploy on push
 
 ## MD-02 — Owner-authorized portfolio expansion (2026-12-09)
 - [ ] Implemented; browser and deployment acceptance pending. Add Helal (event kitchen accounting) and TrackLink (order tracking) to existing Transity/Sarrafia catalog in all locales, hero, metadata and About. Scope supersedes earlier two-product restrictions. Import exact project-owned PNGs; no private repository links or unverified public launch claims. Source evidence and test limitations: docs/MD-02.md.
+
+
+## MD-03 — Owner-provided contact channels (2026-12-09)
+- [ ] Implemented; browser and deployment verification pending. Replace the contact placeholder with owner-provided Facebook and WhatsApp links in all three locales; use international WhatsApp format and show the telephone number in LTR. Update the footer regression test. Preserve noindex and existing product/brand assets. Source assertions checked against all three edited pages. Local Git clone is blocked by DNS/network restrictions in this environment, so fresh browser screenshots and test execution are not claimed. External destination/account availability and Vercel deployment must be checked separately. See docs/MD-03.md.
