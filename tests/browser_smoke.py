@@ -53,7 +53,10 @@ with sync_playwright() as p:
             assert page.locator('#about .about-copy p').count() == 2
             assert page.locator('.footer-contact h2').count() == 1
             assert page.locator('.footer-contact p').count() == 1
-            assert page.locator('.footer-contact a, form, input, textarea').count() == 0
+            assert page.locator('form, input, textarea').count() == 0
+            assert page.locator('.footer-contact a').evaluate_all('(links) => links.map(a => a.getAttribute("href"))') == ['https://wa.me/93765220423', 'https://www.facebook.com/share/1A4Jp7gRsR/']
+            assert page.locator('.footer-contact a').evaluate_all('(links) => links.every(a => a.getBoundingClientRect().height >= 44 && a.relList.contains("noopener"))')
+            assert page.locator('.footer-contact bdi').inner_text() == '+93 765 220 423'
             assert page.locator('.footer-brand a').get_attribute('href') == route
             assert page.locator('.footer-nav a').evaluate_all('(links) => links.map(a => a.getAttribute("href"))') == ['#home', '#products', '#about']
             assert page.locator('.footer-nav a').evaluate_all('(links) => links.every(a => document.querySelector(a.getAttribute("href")) && a.getBoundingClientRect().height >= 44)')
