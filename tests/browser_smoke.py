@@ -13,10 +13,11 @@ with sync_playwright() as p:
     for route, lang, direction in [('/', 'fa-AF', 'rtl'), ('/ps/', 'ps-AF', 'rtl'), ('/en/', 'en', 'ltr')]:
         html = (ROOT / route.strip('/') / 'index.html').read_text()
         html = html.replace('<link rel="stylesheet" href="/assets/site.css">', '<style>' + css + '</style>')
+        html = html.replace('<script src="/assets/theme.js"></script>', '<script>' + (ROOT / 'assets/theme.js').read_text(encoding='utf-8') + '</script>')
         for asset in (p for p in (ROOT / 'assets/brand').iterdir() if p.suffix in ('.svg', '.png')):
             html = html.replace('/assets/brand/' + asset.name, ('data:image/png;base64,' if asset.suffix == '.png' else 'data:image/svg+xml;base64,') + base64.b64encode(asset.read_bytes()).decode())
         for width in [360, 768, 1440]:
-            page = browser.new_page(viewport={'width': width, 'height': 900})
+            page = browser.new_page(viewport={'width': width, 'height': 900}, color_scheme='light')
             errors = []
             page.on('pageerror', lambda error: errors.append(str(error)))
             page.set_content(html, wait_until='load')
@@ -29,7 +30,7 @@ with sync_playwright() as p:
             assert page.locator('header .language-nav a').evaluate_all('(links) => links.map(a => a.getAttribute("href"))') == ['/', '/ps/', '/en/']
             assert page.locator('header .language-nav a[aria-current="page"]').get_attribute('href') == route
             assert page.locator('.intro a').evaluate('(a) => a.getBoundingClientRect().height >= 48')
-            assert page.locator('.intro').evaluate('(a) => getComputedStyle(a).backgroundColor') == 'rgb(23, 33, 46)'
+            assert page.locator('.intro').evaluate('(a) => getComputedStyle(a).backgroundColor') == 'rgb(237, 243, 245)'
             assert page.locator('.intro a').get_attribute('href') == '#products'
             assert page.locator('#products').count() == 1
             transity = page.locator('.product--transity')
